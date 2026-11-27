@@ -1,0 +1,42 @@
+name: Actualizar cursos FFRM
+
+# Se ejecuta cada día a las 06:15 (hora de Madrid ≈ 05:15 UTC) y a demanda.
+on:
+  schedule:
+    - cron: "15 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Leer la Academia RFEF y generar cursos.json
+        run: python scrape_cursos.py cursos.json
+
+      - name: Publicar cambios si hay novedades
+        run: |
+          if git diff --quiet -- cursos.json; then
+            echo "Sin cambios en los cursos."
+          else
+            git config user.name "Robot Cursos FFRM"
+            git config user.email "actions@users.noreply.github.com"
+            git add cursos.json
+            git commit -m "Actualizar cursos ($(date +'%Y-%m-%d'))"
+            git push
+          fi
