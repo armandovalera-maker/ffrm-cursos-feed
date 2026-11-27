@@ -43,62 +43,92 @@ def scrape():
             browser.close()
             return []
 
-        # Extraer cada tarjeta leyendo el DOM ya renderizado.
+        # Extraer cada tarjeta leyendo líneas del DOM (innerText conserva saltos).
         cursos = page.eval_on_selector_all(
             'a[href*="/curso/"]',
             r"""(cards) => cards.map(a => {
-                const t = (sel) => {
-                    const el = a.querySelector(sel);
-                    return el ? el.textContent.trim() : null;
-                };
-                const txt = a.innerText.replace(/\s+/g,' ').trim();
-                // Leer pares etiqueta/valor (Inicio, Duración, Sede) del texto.
-                const grab = (label) => {
-                    const m = txt.match(new RegExp(label + '\\s+([^·]+?)(?:\\s+(?:Inicio|Duración|Sede|Federación|\\d+\\s*€)|$)', 'i'));
-                    return m ? m[1].trim() : null;
-                };
-                const precioM = txt.match(/(\d[\d.,]*\s*€)/);
-                return {
-                    href: a.getAttribute('href'),
-                    texto: txt,
-                    inicio: grab('Inicio'),
-                    duracion: grab('Duración'),
-                    sede: grab('Sede'),
-                    precio: precioM ? precioM[1].replace(/\s+/g,' ').trim() : null,
-                };
+                // Líneas visibles de la tarjeta, sin vacías.
+                const lines = a.innerText.split('\n').map(s => s.trim()).filter(Boolean);
+                return { href: a.getAttribute('href'), lines: lines };
             })"""
         )
         browser.close()
         return [_normaliza(c) for c in cursos]
 
 
+# Palabras/etiquetas que NO forman parte del título.
+_METAS = {"INICIO", "DURACIÓN", "DURACION", "SEDE", "PLAZAS", "MODALIDAD", "PRECIO"}
+
+
 def _normaliza(c):
     href = c.get("href") or ""
     cid = href.rsplit("/", 1)[-1]
-    txt = c.get("texto", "")
+    lines = c.get("lines", [])
 
-    # Estado: frases tipo "Abierta hasta el 13 dic", "Cierra en 2 días",
-    # "Preinscripción desde el 1 ene".
-    estado = None
-    m = re.search(r"(Abierta[^·]*?|Cierra[^·]*?|Preinscripción[^·]*?|Cerrada[^·]*?)\s+[A-ZÁÉÍÓÚ]", txt)
-    if m:
-        estado = m.group(1).strip()
+    def is_estado(s):
+        return re.match(r"^(Abierta|Cierra|Cerrada|Preinscripción|Agotad|Completo|Próx)", s, re.I)
 
-    # Título: la línea larga antes de "Inicio".
-    titulo = None
-    partes = re.split(r"\bInicio\b", txt)
-    if partes:
-        cabeza = partes[0]
-        # Quitar estado y etiqueta corta del principio.
-        cabeza = re.sub(r"^(Abierta[^·]*|Cierra[^·]*|Preinscripción[^·]*|Cerrada[^·]*)\s+", "", cabeza).strip()
-        titulo = cabeza
+    estado = next((s for s in lines if is_estado(s)), None)
+
+    # Etiqueta corta (badge): línea TODO-MAYÚSCULAS corta tipo "UEFA C", "NAC. C".
+    etiqueta = None
+    for s in lines:
+        if is_estado(s):
+            continue
+        letras = re.sub(r"[^A-Za-zÁÉÍÓÚÑ]", "", s)
+        if letras and s.upper() == s and len(s) <= 16 and "·" not in s:
+            etiqueta = s
+            break
+
+    # Modalidad: línea con "·" tipo "Fútbol · Fútbol UEFA C".
+    modalidad = None
+    linea_modalidad = next((s for s in lines if "·" in s), None)
+    if linea_modalidad:
+        modalidad = linea_modalidad.split("·")[0].strip()
+
+    # Pares meta (Inicio/Duración/Sede): el valor es la línea siguiente a la clave.
+    def valor_tras(clave):
+        for i, s in enumerate(lines):
+            if s.upper() == clave and i + 1 < len(lines):
+                return lines[i + 1].strip()
+        return None
+
+    inicio = valor_tras("INICIO")
+    duracion = valor_tras("DURACIÓN") or valor_tras("DURACION")
+    sede = valor_tras("SEDE") or "Murcia"
+
+    precio = None
+    for s in lines:
+        m = re.match(r"^\d[\d.,]*\s*€$", s)
+        if m:
+            precio = s
+            break
+
+    # Título: primera línea "larga" que no sea estado, etiqueta, modalidad,
+    # meta, valor de meta, precio, edición ni el nombre de la federación.
+    idx_inicio = next((i for i, s in enumerate(lines) if s.upper() == "INICIO"), len(lines))
+    candidatas = []
+    for s in lines[:idx_inicio]:
+        if (is_estado(s) or s == etiqueta or s == linea_modalidad
+                or s.upper() in _METAS
+                or re.match(r"^ED\.?\s", s, re.I)
+                or "Federación de Fútbol" in s
+                or s == "→"):
+            continue
+        candidatas.append(s)
+    # La más larga suele ser el título.
+    titulo = max(candidatas, key=len) if candidatas else "Curso"
+    edicion = next((s for s in lines if re.match(r"^(ED\.?|Ed\.?)\s", s)), None)
 
     return {
-        "titulo": titulo or "Curso",
-        "inicio": c.get("inicio"),
-        "duracion": c.get("duracion"),
-        "sede": c.get("sede") or "Murcia",
-        "precio": c.get("precio"),
+        "titulo": titulo,
+        "edicion": edicion,
+        "etiqueta": etiqueta,
+        "modalidad": modalidad,
+        "inicio": inicio,
+        "duracion": duracion,
+        "sede": sede,
+        "precio": precio,
         "estado": estado,
         "url": CURSO_BASE + cid if cid else href,
     }
