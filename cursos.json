@@ -1,9 +1,12 @@
 {
   "fuente": "https://academia.rfef.es/escuela-entrenadores/hILep5wqQRQZ093bvTn2",
-  "actualizado": "2026-11-27T13:18:57+01:00",
+  "actualizado": "2026-11-27T13:22:41+01:00",
   "cursos": [
     {
-      "titulo": "· Revaluación Jornadas Reciclaje Certificado de actualización RFEF UEFA - ENTRENADORES DE PORTEROS ED. 85 - MURCIA - ENTRENADORES DE PORTEROS INICIO 29 nov DURACIÓN 2 días SEDE Murcia Federación de Fútbol de la Region de Murcia →",
+      "titulo": "Certificado de actualización RFEF UEFA - ENTRENADORES DE PORTEROS",
+      "edicion": "ED. 85 - MURCIA - ENTRENADORES DE PORTEROS",
+      "etiqueta": "REVALUACIÓN",
+      "modalidad": "Revaluación licencias y formación continua",
       "inicio": "29 nov",
       "duracion": "2 días",
       "sede": "Murcia",
@@ -12,29 +15,38 @@
       "url": "https://academia.rfef.es/fed/hILep5wqQRQZ093bvTn2/curso/syHXShoF9H5GbY65wb2w"
     },
     {
-      "titulo": "· Fútbol Sala Nacional C Entrenador de F. Sala nacional C - Ed. 17 INICIO 13 dic DURACIÓN 7 meses SEDE Murcia Federación de Fútbol de la Region de Murcia 400 € →",
+      "titulo": "Entrenador de F. Sala nacional C - Ed. 17",
+      "edicion": null,
+      "etiqueta": "NAC. C",
+      "modalidad": "Fútbol Sala",
       "inicio": "13 dic",
       "duracion": "7 meses",
       "sede": "Murcia",
-      "precio": "400 €",
+      "precio": "400 €",
       "estado": "Abierta hasta el 13 dic",
       "url": "https://academia.rfef.es/fed/hILep5wqQRQZ093bvTn2/curso/XGagVAxm7BvOCeFfdC51"
     },
     {
-      "titulo": "· Fútbol UEFA C Entrenador de fútbol UEFA C - Ed. 45 INICIO 13 dic DURACIÓN 7 meses SEDE Murcia Federación de Fútbol de la Region de Murcia 400 € →",
+      "titulo": "Entrenador de fútbol UEFA C - Ed. 45",
+      "edicion": null,
+      "etiqueta": "UEFA C",
+      "modalidad": "Fútbol",
       "inicio": "13 dic",
       "duracion": "7 meses",
       "sede": "Murcia",
-      "precio": "400 €",
+      "precio": "400 €",
       "estado": "Abierta hasta el 13 dic",
       "url": "https://academia.rfef.es/fed/hILep5wqQRQZ093bvTn2/curso/6YDfXFnY99XGbRTmQypk"
     },
     {
-      "titulo": "· UEFA Grassroots Leader UEFA grassroots leader ED. 2 INICIO 28 feb DURACIÓN 9 semanas SEDE Murcia Federación de Fútbol de la Region de Murcia 195 € →",
+      "titulo": "UEFA grassroots leader",
+      "edicion": "ED. 2",
+      "etiqueta": "GRASSROOTS",
+      "modalidad": "Fútbol",
       "inicio": "28 feb",
       "duracion": "9 semanas",
       "sede": "Murcia",
-      "precio": "195 €",
+      "precio": "195 €",
       "estado": "Preinscripción desde el 31 dic",
       "url": "https://academia.rfef.es/fed/hILep5wqQRQZ093bvTn2/curso/KSRHbjMz1PlStmm8rBQV"
     }
