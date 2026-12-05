@@ -1,6 +1,6 @@
 {
   "fuente": "https://academia.rfef.es/escuela-entrenadores/hILep5wqQRQZ093bvTn2",
-  "actualizado": "2026-12-04T06:53:33+01:00",
+  "actualizado": "2026-12-05T15:16:05+01:00",
   "cursos": [
     {
       "titulo": "Entrenador de F. Sala nacional C - Ed. 17",
@@ -25,6 +25,18 @@
       "precio": "400 €",
       "estado": "Abierta hasta el 13 dic",
       "url": "https://academia.rfef.es/fed/hILep5wqQRQZ093bvTn2/curso/6YDfXFnY99XGbRTmQypk"
+    },
+    {
+      "titulo": "Certificado de actualización RFEF UEFA",
+      "edicion": "ED. 86 - CARTAGENA",
+      "etiqueta": "REVALUACIÓN",
+      "modalidad": "Revaluación licencias y formación continua",
+      "inicio": "16 dic",
+      "duracion": "2 días",
+      "sede": "Cartagena",
+      "precio": null,
+      "estado": "Abierta hasta el 16 dic",
+      "url": "https://academia.rfef.es/fed/hILep5wqQRQZ093bvTn2/curso/sI6aRJYchj99rivW8cW5"
     },
     {
       "titulo": "UEFA grassroots leader",
