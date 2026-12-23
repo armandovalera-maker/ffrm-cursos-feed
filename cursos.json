@@ -1,7 +1,19 @@
 {
   "fuente": "https://academia.rfef.es/escuela-entrenadores/hILep5wqQRQZ093bvTn2",
-  "actualizado": "2026-12-22T13:38:06+01:00",
+  "actualizado": "2026-12-23T13:15:17+01:00",
   "cursos": [
+    {
+      "titulo": "Entrenador de fútbol UEFA C - Ed. 46",
+      "edicion": null,
+      "etiqueta": "UEFA C",
+      "modalidad": "Fútbol",
+      "inicio": "21 feb",
+      "duracion": "9 meses",
+      "sede": "Murcia",
+      "precio": "400 €",
+      "estado": "Preinscripción desde el 31 dic",
+      "url": "https://academia.rfef.es/fed/hILep5wqQRQZ093bvTn2/curso/bBRiyKkFoEmjspWKgu62"
+    },
     {
       "titulo": "UEFA grassroots leader",
       "edicion": "ED. 2",
