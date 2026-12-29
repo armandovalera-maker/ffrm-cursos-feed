@@ -1,7 +1,19 @@
 {
   "fuente": "https://academia.rfef.es/escuela-entrenadores/hILep5wqQRQZ093bvTn2",
-  "actualizado": "2026-12-28T15:08:48+01:00",
+  "actualizado": "2026-12-29T14:28:15+01:00",
   "cursos": [
+    {
+      "titulo": "Curso federativo nacional C de especialización en entrenamiento de porteros de fútbol",
+      "edicion": "ED. 6",
+      "etiqueta": "NAC. C",
+      "modalidad": "Fútbol",
+      "inicio": "28 feb",
+      "duracion": "3 meses",
+      "sede": "Murcia",
+      "precio": "350 €",
+      "estado": "Preinscripción desde el 31 dic",
+      "url": "https://academia.rfef.es/fed/hILep5wqQRQZ093bvTn2/curso/w2fmBuChp84OWnhGrs7G"
+    },
     {
       "titulo": "Entrenador de fútbol UEFA C - Ed. 46",
       "edicion": null,
