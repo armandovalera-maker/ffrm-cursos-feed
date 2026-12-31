@@ -1,6 +1,6 @@
 {
   "fuente": "https://academia.rfef.es/escuela-entrenadores/hILep5wqQRQZ093bvTn2",
-  "actualizado": "2026-12-30T13:46:20+01:00",
+  "actualizado": "2026-12-31T14:00:38+01:00",
   "cursos": [
     {
       "titulo": "Curso federativo nacional C de especialización en entrenamiento de porteros de fútbol",
@@ -27,15 +27,27 @@
       "url": "https://academia.rfef.es/fed/hILep5wqQRQZ093bvTn2/curso/bBRiyKkFoEmjspWKgu62"
     },
     {
+      "titulo": "Curso coordinador RFEF",
+      "edicion": "ED. 5",
+      "etiqueta": "ED. 5",
+      "modalidad": "Fútbol",
+      "inicio": "1 mar",
+      "duracion": "3 meses",
+      "sede": "Murcia",
+      "precio": "295 €",
+      "estado": "Preinscripción desde el 31 dic",
+      "url": "https://academia.rfef.es/fed/hILep5wqQRQZ093bvTn2/curso/DzbyQ6Q2EEQypCg8A9wR"
+    },
+    {
       "titulo": "UEFA grassroots leader",
       "edicion": "ED. 2",
       "etiqueta": "GRASSROOTS",
       "modalidad": "Fútbol",
-      "inicio": "28 feb",
-      "duracion": "9 semanas",
+      "inicio": "31 mar",
+      "duracion": "4 semanas",
       "sede": "Murcia",
       "precio": "195 €",
-      "estado": "Preinscripción desde el 31 dic",
+      "estado": "Preinscripción desde el 31 ene",
       "url": "https://academia.rfef.es/fed/hILep5wqQRQZ093bvTn2/curso/KSRHbjMz1PlStmm8rBQV"
     }
   ]
